@@ -140,26 +140,8 @@ export default function Products() {
           </FadeUp>
         </div>
 
-        {/* ── DEHYDRATED ONIONS — featured first ── */}
+        {/* ── FRESH ONIONS — featured first ── */}
         <div className="mb-16 lg:mb-20">
-          <FadeUp>
-            <div className="flex items-center gap-4 mb-8">
-              <span className="h-px flex-1 bg-terracotta/20" />
-              <h3 className="font-poppins font-bold text-xs tracking-[0.2em] uppercase text-terracotta">
-                Dehydrated Onions
-              </h3>
-              <span className="h-px flex-1 bg-terracotta/20" />
-            </div>
-          </FadeUp>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {dehydratedProducts.map((product, i) => (
-              <ProductCard key={product.name} {...product} index={i} />
-            ))}
-          </div>
-        </div>
-
-        {/* ── FRESH ONIONS ── */}
-        <div>
           <FadeUp>
             <div className="flex items-center gap-4 mb-8">
               <span className="h-px flex-1 bg-maroon/20" />
@@ -171,6 +153,24 @@ export default function Products() {
           </FadeUp>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {freshProducts.map((product, i) => (
+              <ProductCard key={product.name} {...product} index={i} />
+            ))}
+          </div>
+        </div>
+
+        {/* ── DEHYDRATED ONIONS ── */}
+        <div>
+          <FadeUp>
+            <div className="flex items-center gap-4 mb-8">
+              <span className="h-px flex-1 bg-terracotta/20" />
+              <h3 className="font-poppins font-bold text-xs tracking-[0.2em] uppercase text-terracotta">
+                Dehydrated Onions
+              </h3>
+              <span className="h-px flex-1 bg-terracotta/20" />
+            </div>
+          </FadeUp>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {dehydratedProducts.map((product, i) => (
               <ProductCard key={product.name} {...product} index={i} />
             ))}
           </div>

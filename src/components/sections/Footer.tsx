@@ -84,7 +84,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-poppins">
-          <p>© {year} AVG Traders. All rights reserved.</p>
+          <p>© {year} Atul Vilas Gade. All rights reserved.</p>
           <p className="text-cream/35">
             APEDA Recognised · IEC Holder · FSSAI Certified
           </p>
