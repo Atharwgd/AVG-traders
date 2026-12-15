@@ -1,8 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import FadeUp from "@/components/ui/FadeUp";
 import RevealText from "@/components/ui/RevealText";
+
+const INSTAGRAM_HANDLE = "gade.atul";
+const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
 // Links are the clean /reel/<id>/ form — the utm/session tracking parameters
 // from the original share links are deliberately stripped.
@@ -12,21 +16,24 @@ const reels = [
     blurb:
       "Export-grade onions going into jute bags and onto the container — the packing you'd be buying, start to finish.",
     href: "https://www.instagram.com/reel/DgjsKjLgRMT/",
-    gradient: "from-maroon to-soil",
+    image: "/reel-packing-loading.webp",
+    alt: "Jute bags of export-grade onions stacked and loaded onto a truck at AVG Traders",
   },
   {
     title: "Onion grading on proper equipment",
     blurb:
-      "Sizing and grading run on machinery, not guesswork — which is what keeps a lot consistent across a whole container.",
+      "Sizing and grading run on calibrated gauges, not guesswork — which is what keeps a lot consistent across a whole container.",
     href: "https://www.instagram.com/reel/DgeUTrwgo5p/",
-    gradient: "from-terracotta to-maroon",
+    image: "/reel-grading.webp",
+    alt: "Onion sizing gauge measuring 25mm to 50mm grades against red onions",
   },
   {
     title: "How the export business actually works",
     blurb:
       "Straight explanation of the trade for buyers and newcomers — no pitch, just how shipments really come together.",
     href: "https://www.instagram.com/reel/Dg62Bn_IgYS/",
-    gradient: "from-olive to-soil",
+    image: "/reel-export-guide.webp",
+    alt: "Workers hand-sorting red onions on the grading floor at the AVG Traders facility",
   },
 ];
 
@@ -71,22 +78,30 @@ export default function Reels() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
               className="group flex flex-col rounded-2xl overflow-hidden border border-sand bg-white/40 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 hover:border-terracotta/40"
             >
-              {/* Play panel — no thumbnail, so nothing heavy or breakable loads */}
-              <div
-                className={`relative aspect-[16/10] bg-gradient-to-br ${reel.gradient} flex items-center justify-center overflow-hidden`}
-              >
-                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_20%,white,transparent_55%)]" />
-                <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-cream/95 shadow-lg transition-transform duration-500 group-hover:scale-110">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-5 h-5 ml-0.5 text-soil"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+              {/* Thumbnail */}
+              <div className="relative aspect-[16/10] overflow-hidden bg-soil">
+                <Image
+                  src={reel.image}
+                  alt={reel.alt}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                {/* Darkening so the play control and label stay legible */}
+                <div className="absolute inset-0 bg-gradient-to-t from-soil/70 via-soil/10 to-soil/20" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex items-center justify-center w-14 h-14 rounded-full bg-cream/95 shadow-lg transition-transform duration-500 group-hover:scale-110">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-5 h-5 ml-0.5 text-soil"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
                 </span>
-                <span className="absolute bottom-3 right-4 font-poppins text-[10px] uppercase tracking-widest text-cream/70">
+                <span className="absolute bottom-3 right-4 font-poppins text-[10px] uppercase tracking-widest text-cream/80">
                   Reel
                 </span>
               </div>
@@ -107,6 +122,24 @@ export default function Reels() {
             </motion.a>
           ))}
         </div>
+
+        {/* Profile link */}
+        <FadeUp delay={0.15}>
+          <div className="mt-10 flex justify-center">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 font-poppins text-sm font-semibold text-soil/70 hover:text-terracotta transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+              More from @{INSTAGRAM_HANDLE}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </FadeUp>
       </div>
     </section>
   );
