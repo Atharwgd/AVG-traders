@@ -5,7 +5,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-soil text-cream/60 py-14 lg:py-16">
+    <footer className="bg-soil text-cream/60 pt-14 lg:pt-16 pb-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
@@ -42,12 +42,12 @@ export default function Footer() {
             </p>
             <ul className="flex flex-col gap-2.5">
               {[
-                ["About", "#about"],
-                ["Products", "#products"],
-                ["Track Record", "#track-record"],
-                ["Process", "#process"],
-                ["Gallery", "#gallery"],
-                ["Contact", "#contact"],
+                ["About", "/#about"],
+                ["Products", "/#products"],
+                ["Track Record", "/#track-record"],
+                ["Process", "/#process"],
+                ["Gallery", "/#gallery"],
+                ["Contact", "/#contact"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link
@@ -85,9 +85,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-poppins">
           <p>© {year} Atul Vilas Gade. All rights reserved.</p>
-          <p className="text-cream/35">
-            APEDA Recognised · IEC Holder · FSSAI Certified
-          </p>
+          <Link
+            href="/certificates/"
+            className="text-cream/35 hover:text-cream/70 transition-colors"
+          >
+            APEDA Recognised · IEC Holder · FSSAI Certified &nbsp;→ Verify
+          </Link>
         </div>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
 import PageTransition from "@/components/ui/PageTransition";
+import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -76,6 +77,7 @@ export default function RootLayout({
           <PageTransition>
             {children}
           </PageTransition>
+          <WhatsAppFloat />
         </LenisProvider>
       </body>
     </html>

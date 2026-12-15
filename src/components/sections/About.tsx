@@ -55,7 +55,7 @@ export default function About() {
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
               {/* PLACEHOLDER IMAGE: Replace with founder / team photo at showroom or facility */}
               <Image
-                src="/storage-stock.jpg"
+                src="/storage-stock.webp"
                 alt="AVG Traders — bulk red onions stored at our facility in Nashik"
                 fill
                 className="object-cover"

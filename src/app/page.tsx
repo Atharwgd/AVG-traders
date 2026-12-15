@@ -5,6 +5,7 @@ import TrackRecord from "@/components/sections/TrackRecord";
 import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
 import Gallery from "@/components/sections/Gallery";
+import Reels from "@/components/sections/Reels";
 import WhatsNext from "@/components/sections/WhatsNext";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
@@ -19,6 +20,7 @@ export default function Home() {
       <Products />
       <Process />
       <Gallery />
+      <Reels />
       <WhatsNext />
       <Contact />
       <Footer />

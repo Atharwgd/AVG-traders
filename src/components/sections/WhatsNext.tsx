@@ -11,7 +11,7 @@ export default function WhatsNext() {
       {/* Background texture */}
       <div className="absolute inset-0 opacity-30">
         <Image
-          src="/storage-stock.jpg"
+          src="/storage-stock.webp"
           alt=""
           fill
           className="object-cover"
@@ -43,7 +43,7 @@ export default function WhatsNext() {
 
         <FadeUp delay={0.35}>
           <Link
-            href="#contact"
+            href="/#contact"
             className="px-8 py-4 bg-soil text-cream font-poppins font-semibold rounded-full hover:bg-maroon transition-colors duration-300 text-sm tracking-wide mt-2"
           >
             Start a Conversation

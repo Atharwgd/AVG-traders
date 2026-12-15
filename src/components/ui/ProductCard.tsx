@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { waLink, WA } from "@/lib/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 interface Chip {
   label: string;
@@ -87,6 +89,19 @@ export default function ProductCard({
             </span>
           ))}
         </div>
+
+        {/* Per-product enquiry — opens WhatsApp with the product already filled in */}
+        <a
+          href={waLink(WA.product(name))}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Enquire about ${name} on WhatsApp`}
+          className={`mt-4 inline-flex items-center gap-2 text-xs font-poppins font-semibold ${styles.label} opacity-75 hover:opacity-100 transition-opacity`}
+        >
+          <WhatsAppIcon className="w-4 h-4" />
+          Enquire on WhatsApp
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </motion.article>
   );

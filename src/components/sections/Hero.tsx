@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { waLink, WA } from "@/lib/whatsapp";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 const words = ["From", "the", "soil", "of", "Nashik", "to", "tables", "across", "the", "world."];
 
@@ -34,7 +36,7 @@ export default function Hero() {
         style={{ y: imageY }}
       >
         <Image
-          src="/hero.png"
+          src="/hero.webp"
           alt="AVG Traders — onion trading and export operations, Nashik, Maharashtra"
           fill
           priority
@@ -97,11 +99,20 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center gap-4 mt-2"
         >
           <Link
-            href="#products"
+            href="/#products"
             className="px-8 py-4 bg-terracotta text-cream font-poppins font-semibold rounded-full hover:bg-maroon transition-colors duration-300 text-sm tracking-wide"
           >
             What We Trade →
           </Link>
+          <a
+            href={waLink(WA.hero)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-8 py-4 bg-cream/10 hover:bg-cream/20 text-cream font-poppins font-semibold rounded-full ring-1 ring-cream/30 backdrop-blur-sm transition-colors duration-300 text-sm tracking-wide"
+          >
+            <WhatsAppIcon className="w-5 h-5" />
+            WhatsApp for Today&apos;s Price
+          </a>
         </motion.div>
       </div>
 

@@ -17,7 +17,7 @@ const dehydratedProducts = [
       { label: "Use", value: "Seasoning blends, ready meals, snacks, HoReCa" },
       { label: "Pack", value: "Bulk & Retail" },
     ],
-    imageSrc: "/dehydrated-onion-flakes.png",
+    imageSrc: "/dehydrated-onion-flakes.webp",
     imageAlt: "AVG Traders dehydrated onion flakes — kibbled, chopped and minced cuts",
     accentColor: "terracotta" as const,
   },
@@ -32,7 +32,7 @@ const dehydratedProducts = [
       { label: "Use", value: "Spice blends, soups, sauces, snack coatings" },
       { label: "Pack", value: "Bulk & Retail" },
     ],
-    imageSrc: "/dehydrated-onion-powder.png",
+    imageSrc: "/dehydrated-onion-powder.webp",
     imageAlt: "AVG Traders dehydrated onion powder — finely milled food-grade powder and granules",
     accentColor: "olive" as const,
   },
@@ -47,7 +47,7 @@ const dehydratedProducts = [
       { label: "Use", value: "Biryani, ready meals, noodles, burger toppings, HoReCa" },
       { label: "Pack", value: "Bulk & Retail" },
     ],
-    imageSrc: "/fried-onion.png",
+    imageSrc: "/fried-onion.webp",
     imageAlt: "Fried onion birista — crispy golden-fried onion slices for export",
     accentColor: "terracotta" as const,
   },
@@ -65,7 +65,7 @@ const freshProducts = [
       { label: "Use", value: "Retail, wholesale, food service" },
       { label: "Avail.", value: "Year-round" },
     ],
-    imageSrc: "/red-onion.png",
+    imageSrc: "/red-onion.webp",
     imageAlt: "Nashik red onions — deep colour, robust flavour, export grade",
     accentColor: "maroon" as const,
   },
@@ -79,7 +79,7 @@ const freshProducts = [
       { label: "Flavour", value: "Mild–Medium" },
       { label: "Use", value: "Fresh consumption, salads, retail" },
     ],
-    imageSrc: "/pink-onion.png",
+    imageSrc: "/pink-onion.webp",
     imageAlt: "Nashik pink onions — rose-coloured skin, mild to medium flavour",
     accentColor: "maroon" as const,
   },
@@ -94,7 +94,7 @@ const freshProducts = [
       { label: "Use", value: "Fresh, processing, dehydration" },
     ],
     imageSrc:
-      "/white-onion.png",
+      "/white-onion.webp",
     imageAlt: "White onions — crisp, mild, preferred base for dehydrated onion products",
     accentColor: "maroon" as const,
   },
@@ -109,7 +109,7 @@ const freshProducts = [
       { label: "Use", value: "Fresh consumption, food processing" },
       { label: "Avail.", value: "Year-round" },
     ],
-    imageSrc: "/ginger.jpg",
+    imageSrc: "/ginger.webp",
     imageAlt: "Fresh Indian ginger rhizomes — aromatic, export grade",
     accentColor: "olive" as const,
   },
@@ -182,7 +182,7 @@ export default function Products() {
             Specific grade, size, or packaging requirement? We work to your spec.
           </p>
           <a
-            href="#contact"
+            href="/#contact"
             className="inline-block px-8 py-4 bg-terracotta text-cream font-poppins font-semibold rounded-full hover:bg-maroon transition-colors duration-300 text-sm tracking-wide"
           >
             Discuss Your Requirements

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import FadeUp from "@/components/ui/FadeUp";
 import RevealText from "@/components/ui/RevealText";
+import { waLink, WA } from "@/lib/whatsapp";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -85,6 +87,22 @@ export default function Contact() {
             <FadeUp delay={0.2}>
               <p className="text-soil/65 font-poppins text-base leading-relaxed">
                 Whether you have a specific grade in mind or want to know what we can reliably supply, we&apos;re happy to talk. No sales pressure — just a direct discussion about fit.
+              </p>
+            </FadeUp>
+
+            {/* Fastest route — most buyers prefer WhatsApp over the form */}
+            <FadeUp delay={0.25}>
+              <a
+                href={waLink(WA.contact)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5A] text-white font-poppins font-semibold text-sm tracking-wide shadow-md shadow-soil/10 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                Message us on WhatsApp
+              </a>
+              <p className="mt-3 text-xs font-poppins text-soil/45">
+                Usually the fastest way to reach us — we reply within working hours.
               </p>
             </FadeUp>
 

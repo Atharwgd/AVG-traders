@@ -5,18 +5,25 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 
+// Hrefs are root-relative ("/#about") so they also work from sub-pages
+// like /certificates, where a bare "#about" would resolve to nothing.
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Products", href: "#products" },
-  { label: "Track Record", href: "#track-record" },
-  { label: "Process", href: "#process" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Products", href: "/#products" },
+  { label: "Track Record", href: "/#track-record" },
+  { label: "Certificates", href: "/certificates" },
+  { label: "Process", href: "/#process" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-export default function NavBar() {
+export default function NavBar({ solid = false }: { solid?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Pages without a dark hero (e.g. /certificates) need the light bar from
+  // the start, otherwise cream nav text sits invisibly on a cream page.
+  const onLight = solid || scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -27,7 +34,7 @@ export default function NavBar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        onLight
           ? "bg-cream/95 backdrop-blur-md shadow-sm border-b border-sand/50"
           : "bg-transparent"
       }`}
@@ -42,7 +49,7 @@ export default function NavBar() {
             width={220}
             height={107}
             priority
-            className={`h-16 lg:h-20 w-auto transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0"}`}
+            className={`h-16 lg:h-20 w-auto transition-opacity duration-300 ${onLight ? "opacity-100" : "opacity-0"}`}
           />
           <Image
             src="/logo-header-dark.svg"
@@ -50,18 +57,18 @@ export default function NavBar() {
             aria-hidden="true"
             width={220}
             height={107}
-            className={`absolute inset-0 h-16 lg:h-20 w-auto transition-opacity duration-300 ${scrolled ? "opacity-0" : "opacity-100"}`}
+            className={`absolute inset-0 h-16 lg:h-20 w-auto transition-opacity duration-300 ${onLight ? "opacity-0" : "opacity-100"}`}
           />
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 className={`font-poppins text-sm font-medium tracking-wide relative group transition-colors duration-300 ${
-                  scrolled ? "text-soil/80 hover:text-soil" : "text-cream/80 hover:text-cream"
+                  onLight ? "text-soil/80 hover:text-soil" : "text-cream/80 hover:text-cream"
                 }`}
               >
                 {link.label}
@@ -74,7 +81,7 @@ export default function NavBar() {
         {/* CTA */}
         <div className="hidden lg:block">
           <Link
-            href="#contact"
+            href="/#contact"
             className="px-5 py-2.5 bg-terracotta text-cream text-sm font-poppins font-semibold rounded-full hover:bg-maroon transition-colors duration-300"
           >
             Get a Quote
@@ -84,7 +91,7 @@ export default function NavBar() {
         {/* Mobile hamburger */}
         <button
           className={`lg:hidden flex flex-col gap-1.5 p-2 transition-colors ${
-            scrolled ? "text-soil" : "text-cream"
+            onLight ? "text-soil" : "text-cream"
           }`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -131,7 +138,7 @@ export default function NavBar() {
               ))}
               <li>
                 <Link
-                  href="#contact"
+                  href="/#contact"
                   className="inline-block px-5 py-2.5 bg-terracotta text-cream text-sm font-poppins font-semibold rounded-full"
                   onClick={() => setMenuOpen(false)}
                 >
