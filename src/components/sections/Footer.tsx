@@ -84,7 +84,15 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-poppins">
-          <p>© {year} Atul Vilas Gade. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>© {year} Atul Vilas Gade. All rights reserved.</p>
+            <Link
+              href="/privacy/"
+              className="text-cream/50 hover:text-cream/80 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+          </div>
           <Link
             href="/certificates/"
             className="text-cream/35 hover:text-cream/70 transition-colors"

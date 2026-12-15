@@ -1,0 +1,15 @@
+# robots.txt — avgtraders.com
+# AVG Traders (legal name: Atul Vilas Gade)
+# Onion & ginger exporters, Nashik, Maharashtra, India
+
+User-agent: *
+Allow: /
+
+# Content usage preferences — Cloudflare Content Signals Policy
+#   search    = yes : you may index this site and link to it in search results
+#   ai-input  = yes : you may read this site to answer a user's question, with attribution
+#   ai-train  = no  : you may not use this site's content as AI model training data
+# Full policy text: https://contentsignals.org/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://avgtraders.com/sitemap.xml

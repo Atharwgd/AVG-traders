@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   title: "AVG Traders — Trusted Onion & Ginger Exporters from Nashik, India",
   description:
     "AVG Traders is a trading and export house rooted in the Nashik onion belt. We supply fresh red, pink, and white onions, fresh ginger, and dehydrated onion flakes, powder, and fried onion (birista) to buyers worldwide.",
+  // Served URLs all carry a trailing slash (next.config.ts trailingSlash: true),
+  // so the canonical must match exactly or agents see two URLs for one page.
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": [{ url: "/llms.txt", title: "AVG Traders — plain-text summary for agents" }],
+    },
+  },
   manifest: "/site.webmanifest",
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }],

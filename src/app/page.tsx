@@ -9,10 +9,12 @@ import Reels from "@/components/sections/Reels";
 import WhatsNext from "@/components/sections/WhatsNext";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+import StructuredData from "@/components/seo/StructuredData";
 
 export default function Home() {
   return (
     <main>
+      <StructuredData page="home" />
       <NavBar />
       <Hero />
       <About />
